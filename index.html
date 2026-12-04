@@ -6,74 +6,94 @@
 <title>เครื่องมือสนับสนุนการดำเนินภารกิจ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --forest:#073b24; --green:#0e7a45; --leaf:#22a55b; --gold:#f4d35e;
-  --mint:#e6f4ec; --ground:#f2f7f4; --paper:#ffffff; --ink:#0d2318; --muted:#4e6a5b; --line:#d3e3da;
-  --display:'Kanit','Prompt','Noto Sans Thai',sans-serif; --body:'Sarabun','Noto Sans Thai',sans-serif;
-  color-scheme: light;
+  --bg:#f5f5f7; --card:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --soft:#86868b; --line:#d2d2d7;
+  --blue:#0071e3; --link:#0066cc; --nav:rgba(250,250,252,.8); --chip:#e8e8ed;
+  --shadow:0 4px 24px rgba(0,0,0,.06); --shadow-h:0 14px 40px rgba(0,0,0,.12);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro TH","SF Pro Display","SF Pro Text","Helvetica Neue","Noto Sans Thai",Helvetica,Arial,sans-serif;
+  color-scheme:light dark;
 }
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000; --card:#1d1d1f; --ink:#f5f5f7; --muted:#a1a1a6; --soft:#86868b; --line:#424245;
+  --blue:#0a84ff; --link:#2997ff; --nav:rgba(22,22,23,.8); --chip:#2c2c2e;
+  --shadow:0 4px 24px rgba(0,0,0,.5); --shadow-h:0 14px 40px rgba(0,0,0,.6);
+}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-img{max-width:100%}
 body{
-  background:var(--ground); color:var(--ink); font-family:var(--body); font-size:14px;
-  min-height:100vh;
-  padding-left:max(16px, env(safe-area-inset-left,0px));
-  padding-right:max(16px, env(safe-area-inset-right,0px));
+  background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.47;
+  letter-spacing:-.022em;-webkit-font-smoothing:antialiased;min-height:100vh;
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-.head{
-  background:linear-gradient(100deg,#0a3a22 0%,#145a35 45%,#1f6e43 100%);
-  color:#fff; margin:0 -100vw; padding:34px calc(16px + 100vw) 30px; position:relative; overflow:clip;
-  padding-top:calc(34px + env(safe-area-inset-top,0px));
-}
-.head::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(255,255,255,.06);pointer-events:none}
-.wrap{max-width:960px;margin:0 auto;position:relative;z-index:1}
-.org{font-family:var(--display);font-weight:600;font-size:clamp(14px,2.4vw,16px);color:var(--gold);margin:0 0 6px;letter-spacing:.01em}
-.title{font-family:var(--display);font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.25;margin:0;text-wrap:balance}
-.sub{margin:14px 0 0;color:#dcefe4;font-size:14.5px;max-width:52ch}
-main{max-width:960px;margin:0 auto;padding:22px 0 40px;display:grid;gap:26px}
-.group{display:grid;gap:12px}
-.eyebrow{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--muted);margin:0}
-.grid{
-  display:grid; gap:12px;
-  grid-template-columns:1fr;
-}
+/* แถบบนแบบกระจกฝ้า */
+.gnav{position:sticky;top:0;z-index:10;background:var(--nav);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.08);padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){.gnav{border-bottom-color:rgba(255,255,255,.08)}}
+.gnav-in{max-width:1024px;margin:0 auto;height:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 max(22px,env(safe-area-inset-left,0px))}
+.gnav-t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gnav-l{display:flex;gap:22px;font-size:12.5px}
+.gnav-l a{color:var(--ink);opacity:.8;text-decoration:none}
+.gnav-l a:hover{opacity:1}
+.wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+/* hero */
+.head{text-align:center;padding:72px 0 12px}
+.org{font-size:clamp(15px,1.8vw,19px);font-weight:600;color:#bf4800;margin:0 0 10px;letter-spacing:.01em}
+.title{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.sub{margin:14px auto 0;color:var(--muted);font-size:clamp(19px,2.3vw,26px);line-height:1.25;letter-spacing:.004em;max-width:36ch}
+main{max-width:1024px;margin:0 auto;padding:40px 22px 24px;display:grid;gap:64px}
+.group{display:grid;gap:22px;scroll-margin-top:64px}
+.eyebrow{font-size:clamp(28px,3.6vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+/* การ์ด */
 a.btn{
-  display:flex; flex-direction:row; align-items:center; gap:14px; text-decoration:none; color:var(--ink);
-  background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px 44px 16px 16px;
-  position:relative;
-  transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+  display:flex;flex-direction:row;align-items:center;gap:16px;text-decoration:none;color:var(--ink);
+  background:var(--card);border-radius:22px;padding:18px 48px 18px 18px;position:relative;box-shadow:var(--shadow);
+  transition:transform .35s cubic-bezier(.25,.1,.25,1),box-shadow .35s cubic-bezier(.25,.1,.25,1);
 }
-a.btn:hover{border-color:var(--leaf); box-shadow:0 6px 18px rgba(14,122,69,.12); transform:translateY(-2px)}
-a.btn:focus-visible{outline:2px solid var(--leaf); outline-offset:2px}
-.icon{
-  flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center;
-  background:var(--mint); color:var(--green);
+a.btn:hover{transform:scale(1.015);box-shadow:var(--shadow-h)}
+a.btn:active{transform:scale(.99)}
+a.btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.icon{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--c,#0071e3);color:#fff}
+.icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.grid a.btn:nth-child(6n+1){--c:#0071e3}
+.grid a.btn:nth-child(6n+2){--c:#34c759}
+.grid a.btn:nth-child(6n+3){--c:#ff9f0a}
+.grid a.btn:nth-child(6n+4){--c:#af52de}
+.grid a.btn:nth-child(6n+5){--c:#ff375f}
+.grid a.btn:nth-child(6n+6){--c:#30b0c7}
+.txt{min-width:0;flex:1}
+.name{display:block;font-weight:600;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.desc{display:block;font-size:15px;color:var(--muted);margin-top:4px;line-height:1.4}
+.go{position:absolute;top:50%;right:18px;transform:translateY(-50%);font-size:26px;line-height:1;color:var(--link);transition:transform .25s}
+a.btn:hover .go{transform:translate(3px,-50%)}
+/* กำลังพัฒนา */
+a.btn.faded{background:transparent;box-shadow:none;border:1px dashed var(--line)}
+a.btn.faded .name,a.btn.faded .desc,a.btn.faded .go{color:var(--soft)}
+a.btn.faded .icon{background:var(--chip);color:var(--soft)}
+a.btn.faded .txt::after{content:"เร็วๆ นี้";display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--soft);background:var(--chip);border-radius:999px;padding:3px 10px}
+a.btn.faded:hover{transform:none;box-shadow:none}
+/* จอกว้าง: การ์ดแนวตั้ง */
+@media (min-width:735px){
+  .grid{gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  a.btn{flex-direction:column;align-items:flex-start;gap:18px;padding:28px 28px 30px;min-height:220px;border-radius:28px}
+  .icon{width:56px;height:56px}.icon svg{width:28px;height:28px}
+  .name{font-size:21px}
+  .go{top:30px;right:26px;transform:none}
+  a.btn:hover .go{transform:translateX(3px)}
 }
-.icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.txt{min-width:0; flex:1}
-.name{display:block;font-family:var(--display);font-weight:600;font-size:16.5px;line-height:1.35}
-.desc{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
-.go{position:absolute;top:50%;right:16px;margin-top:-13px;font-size:20px;line-height:1;color:var(--leaf);transition:transform .15s ease}
-a.btn:hover .go{transform:translateX(3px)}
-/* กำลังพัฒนา: ตัวอักษรสีเทา */
-a.btn.faded{background:transparent;border-style:dashed}
-a.btn.faded .name,a.btn.faded .desc,a.btn.faded .go{color:#9aa8a0}
-a.btn.faded .icon{background:#eceff0;color:#9aa8a0}
-a.btn.faded:hover{border-color:var(--line);box-shadow:none;transform:none}
-/* คอม/แท็บเล็ต: การ์ดแนวตั้งเรียงเป็นกริด */
-@media (min-width:700px){
-  .grid{gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-  a.btn{flex-direction:column;align-items:flex-start;gap:14px;padding:20px;min-height:170px}
-  .go{top:18px;right:20px;margin-top:0}
-}
-footer{max-width:960px;margin:0 auto;padding:4px 0 30px;color:var(--muted);font-size:12.5px}
+@media (max-width:734px){.gnav-l{display:none}.head{padding:48px 0 4px}main{gap:52px}}
+footer{max-width:1024px;margin:0 auto;padding:18px 22px 36px;color:var(--muted);font-size:12px}
+footer .in{border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+
+<nav class="gnav" aria-label="ส่วนหลัก"><div class="gnav-in"><span class="gnav-t">สพจ.พิจิตร</span><div class="gnav-l"><a href="#g1">ข้อมูลเฉพาะ สพจ.</a><a href="#g2">ข้อมูลสนับสนุน</a><a href="#g3">เอกสารและแบบฟอร์ม</a></div></div></nav>
 
 <header class="head">
   <div class="wrap">
@@ -84,8 +104,8 @@ footer{max-width:960px;margin:0 auto;padding:4px 0 30px;color:var(--muted);font-
 </header>
 
 <main>
-  <section class="group">
-    <p class="eyebrow">ข้อมูลเฉพาะ สพจ.พิจิตร</p>
+  <section class="group" id="g1">
+    <h2 class="eyebrow">ข้อมูลเฉพาะ สพจ.พิจิตร</h2>
     <div class="grid">
 
       <a class="btn" href="https://script.google.com/macros/s/AKfycbxCC1gasyfYvjOxcNE5Xo2GHU_1EowhaEzjWY3mRlPVFvEJq1IeCAG0BoDZd891U_nG/exec" target="_blank" rel="noopener">
@@ -146,8 +166,8 @@ footer{max-width:960px;margin:0 auto;padding:4px 0 30px;color:var(--muted);font-
     </div>
   </section>
 
-  <section class="group">
-    <p class="eyebrow">ข้อมูลสนับสนุนทั่วไป</p>
+  <section class="group" id="g2">
+    <h2 class="eyebrow">ข้อมูลสนับสนุนทั่วไป</h2>
     <div class="grid">
 
       <a class="btn" href="https://pla-vegetpricecentalmkt.vercel.app/" target="_blank" rel="noopener">
@@ -197,8 +217,8 @@ footer{max-width:960px;margin:0 auto;padding:4px 0 30px;color:var(--muted);font-
     </div>
   </section>
 
-  <section class="group">
-    <p class="eyebrow">เอกสารและแบบฟอร์ม</p>
+  <section class="group" id="g3">
+    <h2 class="eyebrow">เอกสารและแบบฟอร์ม</h2>
     <div class="grid">
 
       <a class="btn faded" href="https://pla-meetingreport.vercel.app/" target="_blank" rel="noopener">
@@ -238,7 +258,7 @@ footer{max-width:960px;margin:0 auto;padding:4px 0 30px;color:var(--muted);font-
   </section>
 </main>
 
-<footer>พบปัญหาการใช้งาน ติดต่อปลา</footer>
+<footer><div class="in">พบปัญหาการใช้งาน ติดต่อปลา</div></footer>
 
 </body>
 </html>
